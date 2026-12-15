@@ -1,7 +1,6 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
 // 1. Importer withComponentInputBinding et withRouterConfig depuis @angular/router.
-
+import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -12,8 +11,10 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       // 2. withComponentInputBinding : les paramètres de route (:id) arrivent directement dans les input() des pages.
+      withComponentInputBinding(),
 
       // 3. withRouterConfig avec canceledNavigationResolution: 'computed' : l'URL et l'historique restent cohérents quand une navigation est annulée.
+      withRouterConfig({ canceledNavigationResolution: 'computed' }),
     ),
   ],
 };

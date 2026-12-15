@@ -12,7 +12,7 @@ La mention `E2E : <règle>` signale une étape qui termine un parcours de `docs/
 6. [x] Installer Bootstrap Icons.
 7. [x] Créer `shared/icon-component` et `shared/icons-names.ts`.
 8. [x] Installer Playwright.
-9. [ ] Racine de l'application : `App` renommé en `AppComponent` (template réduit à `<router-outlet />`), `app.config.ts` avec `withComponentInputBinding()` et `canceledNavigationResolution: 'computed'`.
+9. [x] Racine de l'application : `App` renommé en `AppComponent` (template réduit à `<router-outlet />`), `app.config.ts` avec `withComponentInputBinding()` et `canceledNavigationResolution: 'computed'`.
 10. [ ] Feature Auth : pages `page-login` et `page-register` (titre seul), `AUTH_ROUTES` chargé en lazy avec `loadChildren`. Sans guard.
 11. [ ] Shell et feature Opportunités : `ShellComponent` minimal (`<router-outlet />`), pages liste, création et modification (titre seul, `id` reçu en `input()`), `OPPORTUNITIES_ROUTES` en lazy dans les `children` du shell, redirections `''` et `**` vers `/opportunities`. Sans guard.
 12. [ ] ESLint : `ng add angular-eslint`, règle `no-floating-promises`. `ng lint` passe sur tout le code existant.

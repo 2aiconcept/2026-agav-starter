@@ -9,11 +9,12 @@ Les règles du projet (ce que l'application doit faire, comment nommer et ranger
 1. Démarrer le projet
 2. Stack technique
 3. Organisation du dépôt
-4. Mise en forme : Bootstrap
-5. Icônes : `IconComponent`
-6. Outils pour l'IA
-7. Tests
-8. Journal des étapes
+4. Démarrage de l'application et routeur
+5. Mise en forme : Bootstrap
+6. Icônes : `IconComponent`
+7. Outils pour l'IA
+8. Tests
+9. Journal des étapes
 
 ## 1. Démarrer le projet
 
@@ -30,7 +31,7 @@ Prérequis : Node.js et npm (le projet déclare `npm@11.21.3`).
 
 L'application appelle une API REST déjà déployée : `https://mini-crm-api-jwt-production.up.railway.app/api`. Sa documentation Swagger est disponible sur `/api-docs`, à la racine du serveur.
 
-> Remarque : `ng build` affiche aujourd'hui un avertissement de budget (bundle initial d'environ 535 kB, pour un seuil d'avertissement de 500 kB fixé dans `angular.json`). Il vient de la feuille de style complète de Bootstrap. Ce n'est pas une erreur : le seuil d'erreur est à 1 MB.
+> Remarque : `ng build` affiche aujourd'hui un avertissement de budget (bundle initial d'environ 510 kB, pour un seuil d'avertissement de 500 kB fixé dans `angular.json`). Il vient de la feuille de style complète de Bootstrap. Ce n'est pas une erreur : le seuil d'erreur est à 1 MB.
 
 ## 2. Stack technique
 
@@ -64,7 +65,9 @@ public/                 fichiers servis tels quels (favicon)
 src/
 ├── index.html, main.ts, styles.css
 └── app/
-    ├── app.ts, app.html, app.css, app.config.ts, app.routes.ts
+    ├── app-component.ts, .html, .css   composant racine
+    ├── app.config.ts                   configuration de l'application (routeur…)
+    ├── app.routes.ts                   routes de l'application
     └── shared/         briques réutilisables, sans notion métier
         ├── icon-component.ts, .html, .css
         └── icons-names.ts
@@ -81,7 +84,40 @@ Le code de l'application est réparti en quatre zones, avec des imports qui ne v
 
 Le détail de l'arborescence cible et des conventions de nommage est dans `docs/specs-techniques.md`, sections 2 et 3.
 
-## 4. Mise en forme : Bootstrap
+## 4. Démarrage de l'application et routeur
+
+### Démarrage
+
+`src/main.ts` démarre l'application avec `bootstrapApplication(AppComponent, appConfig)`. L'application est standalone : il n'y a aucun `NgModule`. Elle est aussi zoneless : zone.js n'est pas chargé, et ce sont les signals qui déclenchent la mise à jour de l'affichage.
+
+### Composant racine (`app-component.ts`)
+
+`AppComponent` (sélecteur `app-root`, attendu par `index.html`) n'a aucune logique. Son template ne contient que `<router-outlet />`, l'emplacement où le routeur affiche la page de la route active. Il importe donc seulement `RouterOutlet`.
+
+La mise en page (en-tête, menu) ne se trouve pas dans la racine : elle dépend de la route. Elle sera portée par un composant `ShellComponent`, parent des routes de la zone connectée.
+
+Le composant racine suit la convention de nommage du projet (`app-component.ts`, classe `AppComponent`), et non celle du CLI (`app.ts`, classe `App`). Il n'a pas de test : un template sans logique ne se teste pas (voir `docs/TESTING.md`).
+
+### Configuration (`app.config.ts`)
+
+| Fournisseur | Rôle |
+| --- | --- |
+| `provideBrowserGlobalErrorListeners()` | transmet à Angular les erreurs non interceptées du navigateur |
+| `provideRouter(routes, …)` | déclare le routeur et les routes de `app.routes.ts` |
+| `withComponentInputBinding()` | les paramètres de route, les query params et les `data` d'une route arrivent directement dans les `input()` du composant routé, sans injecter `ActivatedRoute` |
+| `withRouterConfig({ canceledNavigationResolution: 'computed' })` | quand une navigation est annulée (par un guard, après un « retour » du navigateur), Angular ramène l'historique du navigateur exactement à sa position précédente, au lieu de remplacer l'entrée courante |
+
+Exemple de paramètre de route reçu en input, pour une route `:id/edit` :
+
+```ts
+readonly id = input.required<number>({ transform: numberAttribute });
+```
+
+### Routes (`app.routes.ts`)
+
+Le tableau `routes` est encore vide : l'application affiche une page blanche. Les routes de l'authentification et des opportunités y seront ajoutées, chargées à la demande (lazy loading).
+
+## 5. Mise en forme : Bootstrap
 
 Bootstrap et Bootstrap Icons sont installés avec npm :
 
@@ -108,7 +144,7 @@ Règles de mise en forme du projet :
 - les couleurs se règlent par les variables CSS de Bootstrap (`--bs-*`), dans un fichier `src/theme.css` qui sera créé lors d'une prochaine étape ;
 - les fichiers `.css` des composants restent vides, sauf besoin précis.
 
-## 5. Icônes : `IconComponent`
+## 6. Icônes : `IconComponent`
 
 ### Principe
 
@@ -176,7 +212,7 @@ export class IconComponent {
 2. Ajouter une ligne dans `ICONS`, avec un nom qui décrit l'usage (`save`) plutôt que le dessin (`floppy`).
 3. Utiliser `<app-icon name="save" />`. Le type `IconName` inclut le nouveau nom automatiquement.
 
-## 6. Outils pour l'IA
+## 7. Outils pour l'IA
 
 Le projet est développé avec Claude Code. Plusieurs fichiers lui sont destinés.
 
@@ -198,7 +234,7 @@ Deux serveurs MCP sont déclarés dans `.mcp.json`. Ils sont lancés avec `cmd /
 | `angular-cli` | `npx ng mcp` | documentation et bonnes pratiques Angular à jour |
 | `playwright` | `npx @playwright/mcp@0.0.87` | piloter un navigateur pour comparer l'application aux captures de `design/` |
 
-## 7. Tests
+## 8. Tests
 
 La méthode des tests est décrite dans `docs/TESTING.md` (Vitest) et `docs/E2E-TESTING.md` (Playwright).
 
@@ -236,7 +272,7 @@ Les variables d'environnement sont lues avec `process.env['CI']`, et non `proces
 
 Les dossiers `playwright-report/`, `test-results/` et `playwright/.auth/` sont ignorés par Git.
 
-## 8. Journal des étapes
+## 9. Journal des étapes
 
 | Étape | Contenu | Commit |
 | --- | --- | --- |
@@ -245,4 +281,5 @@ Les dossiers `playwright-report/`, `test-results/` et `playwright/.auth/` sont i
 | 4 | Déclaration des MCP Angular CLI et Playwright dans `.mcp.json` | `b4d8d1e` |
 | 5 et 6 | Installation de Bootstrap et Bootstrap Icons, déclaration dans `angular.json` | `1a32ad3` |
 | 7 | `IconComponent` et table `ICONS` | `de180fc` |
-| 8 | Installation et configuration de Playwright 1.65.2 (`playwright.config.ts`, `e2e/tsconfig.json`, script `e2e`) | voir l'historique Git, message `Step 8: install and configure Playwright` |
+| 8 | Installation et configuration de Playwright 1.65.2 (`playwright.config.ts`, `e2e/tsconfig.json`, script `e2e`) | `be037e3` |
+| 9 | Racine de l'application : `AppComponent`, `<router-outlet />`, `withComponentInputBinding()`, `canceledNavigationResolution: 'computed'` | voir l'historique Git, messages `Step 9: …` |
