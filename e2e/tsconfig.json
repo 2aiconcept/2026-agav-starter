@@ -1,0 +1,15 @@
+{
+  // 1. extends : reprend les options du tsconfig.json racine (cible ES2022, règles strictes), comme le code de l'application.
+  "extends": "../tsconfig.json",
+
+  "compilerOptions": {
+    // 2. noEmit : TypeScript vérifie seulement les types ; c'est Playwright qui exécute les fichiers .ts.
+    "noEmit": true,
+
+    // 3. types : charge les types de Node.js, pour que process.env (variables d'environnement, CI) soit reconnu.
+    "types": ["node"]
+  },
+
+  // 4. include : vérifie tous les fichiers de e2e/ et la configuration playwright.config.ts, à la racine du projet.
+  "include": ["**/*.ts", "../playwright.config.ts"]
+}
