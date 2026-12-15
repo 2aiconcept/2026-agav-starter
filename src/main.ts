@@ -1,6 +1,3 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+// 1. Importer bootstrapApplication, la configuration appConfig et le composant racine AppComponent (nouveau fichier app-component.ts).
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+// 2. Démarrer l'application avec AppComponent et appConfig, sans NgModule ; afficher dans la console une éventuelle erreur de démarrage.

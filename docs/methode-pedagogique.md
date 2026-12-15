@@ -320,6 +320,17 @@ Le formateur ouvre ces liens en lisant le plan avec les stagiaires, et Claude De
 | `inject()` | [Dependency Injection](https://angular.dev/guide/di) |
 | Routage | [Routing](https://angular.dev/guide/routing) |
 | Guards | [Control route access with guards](https://angular.dev/guide/routing/route-guards) |
+| Définir des routes | [Define routes](https://angular.dev/guide/routing/define-routes) |
+| Lazy loading | [Route Loading Strategies](https://angular.dev/guide/routing/loading-strategies) |
+| Redirections | [Redirecting routes](https://angular.dev/guide/routing/redirecting-routes) |
+| `<router-outlet>` | [Show routes with Outlets](https://angular.dev/guide/routing/show-routes-with-outlets) |
+| Paramètres de route | [Read route state](https://angular.dev/guide/routing/read-route-state) |
+| `provideRouter` | [provideRouter](https://angular.dev/api/router/provideRouter) |
+| `withComponentInputBinding` | [withComponentInputBinding](https://angular.dev/api/router/withComponentInputBinding) |
+| `withRouterConfig` | [withRouterConfig](https://angular.dev/api/router/withRouterConfig) |
+| Options du routeur (`canceledNavigationResolution`) | [ExtraOptions](https://angular.dev/api/router/ExtraOptions) |
+| `RouterOutlet` | [RouterOutlet](https://angular.dev/api/router/RouterOutlet) |
+| `bootstrapApplication` | [bootstrapApplication](https://angular.dev/api/platform-browser/bootstrapApplication) |
 | Signal Forms | [Forms](https://angular.dev/guide/forms/signals/overview) |
 | `HttpClient` | [HTTP Client](https://angular.dev/guide/http) |
 | Intercepteurs | [Intercepting requests and responses](https://angular.dev/guide/http/interceptors) |
