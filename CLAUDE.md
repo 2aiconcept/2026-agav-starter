@@ -10,6 +10,31 @@ Le Mini CRM permet à un commercial de :
 
 L'API existe déjà. Son Swagger est disponible sur `/api-docs`.
 
+## Déroulé de la formation
+
+Le projet se construit pendant la formation, étape par étape, avec le formateur et les stagiaires. Ces règles priment sur ton habitude de coder d'un seul tenant.
+
+- **Les étapes** sont celles de `docs/plan.md`, une à la fois, lancées par le formateur.
+- **Chaque étape** a jusqu'à trois phases : code, puis tests Vitest (unitaires et d'intégration) si `docs/TESTING.md` en prévoit, puis tests E2E si l'étape porte la mention `E2E : <règle>`.
+- **Chaque phase** suit le même déroulé :
+  1. plan affiché dans la conversation, avec ses liens vers la documentation officielle (STOP) ;
+  2. création des fichiers, commandes CLI affichées ;
+  3. logique écrite d'abord en commentaires numérotés (STOP) ;
+  4. code écrit sous les commentaires, bloc par bloc (STOP entre les blocs, sauf pour les tests Vitest, écrits d'un coup après accord) ;
+  5. vérifications ;
+  6. documentation technique complétée ;
+  7. commit automatique, sans push ;
+  8. récap dans la conversation.
+- **Les livrables** (plan, commentaires, récap) sont collés tels quels dans Claude Design pour produire les slides : ils doivent se suffire à eux-mêmes.
+- **Nouvelle conversation** : avant toute chose, situe l'étape et la phase en cours (section « Reprendre dans une nouvelle conversation » de la méthode), dis-le au formateur et attends sa consigne.
+
+Le détail de chaque point, les modèles des livrables et la liste des liens de documentation vérifiés sont dans la méthode :
+
+@docs/methode-pedagogique.md
+@docs/plan.md
+
+`docs/` s'adresse à toi. `documentation/documentation-technique.md` s'adresse aux humains : tu la complètes à la fin de chaque phase, comme le prévoit la méthode.
+
 ## Documents de référence
 
 @docs/specs-fonctionnelles.md
@@ -21,6 +46,8 @@ L'API existe déjà. Son Swagger est disponible sur `/api-docs`.
 
 | Question | Où chercher |
 | --- | --- |
+| Quelle est l'étape en cours ? Comment la dérouler ? | `docs/plan.md`, `docs/methode-pedagogique.md` |
+| Qu'est-ce qui est déjà fait, et comment ça marche ? | `documentation/documentation-technique.md` |
 | Que doit voir et faire l'utilisateur ? Quels textes afficher ? | `docs/specs-fonctionnelles.md` (règles `COM`, `AUTH`, `OPP`) |
 | Où placer un fichier, comment le nommer, quel contrat respecter ? | `docs/specs-techniques.md` |
 | Pourquoi ce choix d'architecture ? Quel piège éviter ? | `docs/architecture.md` (décisions 1 à 19) |
@@ -93,15 +120,18 @@ Deux serveurs MCP sont déclarés dans `.mcp.json`.
 
 Le MCP Playwright sert à explorer l'application. Les tests E2E restent écrits avec `@playwright/test`, selon `docs/E2E-TESTING.md`.
 
-## Méthode pour chaque fonctionnalité
+## Méthode pour chaque étape
+
+L'ordre du travail (plan, création, commentaires, code bloc par bloc, vérifications, documentation, commit, récap, puis la même chose pour les tests) est fixé par `docs/methode-pedagogique.md`. Pour préparer le plan d'une étape :
 
 1. **Lis les règles concernées** dans `docs/specs-fonctionnelles.md` et note leurs identifiants.
 2. **Lis les sections concernées** de `docs/specs-techniques.md` (arborescence, nommage, contrat des composants), puis les décisions correspondantes de `docs/architecture.md`.
 3. **Ouvre la maquette et la capture de l'écran.** Elles montrent la structure, l'ordre des blocs, les libellés et le rendu attendu.
-4. **Code la fonctionnalité** en respectant les contrats et les conventions. Génère les fichiers avec le CLI et les options indiquées dans les specs techniques.
-5. **Écris les tests dans la même tâche**, à partir des specs et non du code, en suivant `docs/TESTING.md`. Si la fonctionnalité termine un parcours utilisateur, ajoute ou mets à jour les tests de `docs/E2E-TESTING.md`.
-6. **Vérifie** : `ng lint`, `tsc --noEmit`, `ng test --watch=false`, puis `npx playwright test` si des tests E2E sont concernés. Ne termine pas une tâche si l'une de ces commandes échoue.
-7. **Donne ton résumé** dans le format ci-dessous.
+
+Ensuite :
+- Code en respectant les contrats et les conventions. Génère les fichiers avec le CLI et les options de la section « Commandes ».
+- Écris les tests dans la même étape, en phase 2, à partir des specs et non du code, en suivant `docs/TESTING.md`. Si l'étape termine un parcours utilisateur, ajoute ou mets à jour les tests de `docs/E2E-TESTING.md`.
+- Vérifie avec les commandes de la section « Commandes » qui existent à ce stade du projet. Ne termine pas une phase si l'une d'elles échoue.
 
 ## Règles à ne jamais enfreindre
 
@@ -118,14 +148,17 @@ Le MCP Playwright sert à explorer l'application. Les tests E2E restent écrits 
 | Action | Commande |
 | --- | --- |
 | Lancer l'application | `ng serve` |
-| Générer un composant | `ng g c <chemin>/<nom>-component --flat --selector app-<nom>` |
-| Générer un service | `ng g s <chemin>/<nom>-service` |
+| Générer un composant | `ng g c <chemin>/<nom>-component --flat --selector app-<nom> --skip-tests` |
+| Générer un service | `ng g s <chemin>/<nom>-service --skip-tests` |
+| Créer les specs | à la main en phase 2 (`docs/methode-pedagogique.md`) |
 | Vérifier ce que le CLI va générer | ajouter `--dry-run` |
 | Lint et types | `ng lint`, `tsc --noEmit` |
 | Tests unitaires | `ng test --watch=false --coverage` |
 | Tests E2E | `npx playwright test` |
 
 ## Format du résumé en fin de tâche
+
+Pendant une étape du plan, le résumé prend la forme des récaps de `docs/methode-pedagogique.md` : récap du code en fin de phase 1, récap des tests en fin de phase 2. Pour une demande hors étape (correction, question technique suivie d'une modification), donne :
 
 1. **Ce qui a été fait**, avec les fichiers créés ou modifiés.
 2. **Règles des specs couvertes**, par identifiant, avec les tests correspondants.

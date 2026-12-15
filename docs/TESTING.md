@@ -4,7 +4,7 @@ Ce fichier dit quels tests écrire dans ce projet, quand, et selon quelle métho
 
 ## Quand écrire les tests
 
-- Chaque fonctionnalité, composant, service, guard ou fonction livré est accompagné de ses tests, dans la même tâche et le même commit.
+- Chaque fonctionnalité, composant, service, guard ou fonction livré est accompagné de ses tests, dans la même étape du plan. Ils sont écrits en phase 2, juste après le commit du code, et ont leur propre commit (`docs/methode-pedagogique.md`).
 - Chaque correction de bug commence par un test qui reproduit le bug. Lance-le et constate qu'il échoue, puis corrige le code. Si un numéro de ticket est connu, cite-le dans le titre du test, après l'identifiant de la règle : `it('OPP-01 keeps the total when a company is missing (#42)')`.
 - Une tâche n'est terminée que lorsque `ng test --watch=false` passe entièrement. Ne termine jamais une tâche avec un test en échec.
 

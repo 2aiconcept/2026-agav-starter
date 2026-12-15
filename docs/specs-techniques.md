@@ -31,7 +31,9 @@ Fichiers liés :
 
 ```text
 CLAUDE.md
-docs/                 specs-fonctionnelles.md, specs-techniques.md, architecture.md, TESTING.md, E2E-TESTING.md
+docs/                 specs-fonctionnelles.md, specs-techniques.md, architecture.md, TESTING.md, E2E-TESTING.md,
+                      plan.md, methode-pedagogique.md (pour Claude Code)
+documentation/        documentation-technique.md (pour les développeurs, complétée à chaque étape)
 design/maquettes/     maquettes HTML (référence visuelle, ne pas copier leur CSS)
 design/captures/      captures d'écran des maquettes
 e2e/                  tests Playwright (voir docs/E2E-TESTING.md)
@@ -149,7 +151,7 @@ Ces conventions s'ajoutent à celles du CLI Angular, qui restent valables.
 
   Exception validée : `shared/icons-names.ts` (constante `ICONS` et type `IconName`) garde ce nom.
 
-  Les fichiers de configuration gardent le point : `app.config.ts`, `*.routes.ts`. Les suffixes `-component` et `-service` sont un écart volontaire au CLI v20+. Génère avec `ng g c <chemin>/<nom>-component --flat --selector app-<nom>` et `ng g s <chemin>/<nom>-service`.
+  Les fichiers de configuration gardent le point : `app.config.ts`, `*.routes.ts`. Les suffixes `-component` et `-service` sont un écart volontaire au CLI v20+. Génère avec `ng g c <chemin>/<nom>-component --flat --selector app-<nom> --skip-tests` et `ng g s <chemin>/<nom>-service --skip-tests` : les specs sont créées à la main, en phase 2 de chaque étape (`docs/methode-pedagogique.md`).
 - **Singulier ou pluriel.** Le sujet est au singulier pour une ressource (`opportunity-model.ts`) et au pluriel pour une feature ou une collection (`opportunities-store.ts`).
 - **Préfixes de composants.**
   - `page-` : composant routé. Il n'est utilisé que pour les routes.
