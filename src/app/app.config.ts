@@ -1,15 +1,19 @@
-// 1. Importer ApplicationConfig (type de la configuration) et provideBrowserGlobalErrorListeners depuis @angular/core.
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+// 1. Importer withComponentInputBinding et withRouterConfig depuis @angular/router.
 
-// 2. Importer provideRouter, withComponentInputBinding et withRouterConfig depuis @angular/router, ainsi que les routes de app.routes.ts.
+import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    // 3. provideBrowserGlobalErrorListeners : transmet à Angular les erreurs non interceptées du navigateur (ajouté par ng new).
+    // provideBrowserGlobalErrorListeners : transmet à Angular les erreurs non interceptées du navigateur (ajouté par ng new).
+    provideBrowserGlobalErrorListeners(),
+    // provideRouter : déclare le routeur et les routes de l'application ; on lui ajoute deux fonctionnalités.
+    provideRouter(
+      routes,
+      // 2. withComponentInputBinding : les paramètres de route (:id) arrivent directement dans les input() des pages.
 
-    // 4. provideRouter : déclare le routeur et les routes de l'application, auxquelles on ajoute les deux fonctionnalités suivantes.
-
-    // 5. withComponentInputBinding : les paramètres de route (:id) arrivent directement dans les input() des pages.
-
-    // 6. withRouterConfig avec canceledNavigationResolution: 'computed' : l'URL et l'historique restent cohérents quand une navigation est annulée.
+      // 3. withRouterConfig avec canceledNavigationResolution: 'computed' : l'URL et l'historique restent cohérents quand une navigation est annulée.
+    ),
   ],
 };

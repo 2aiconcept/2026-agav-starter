@@ -19,7 +19,7 @@ Le projet se construit pendant la formation, étape par étape, avec le formateu
 - **Chaque phase** suit le même déroulé :
   1. plan affiché dans la conversation, avec ses liens vers la documentation officielle (STOP) ;
   2. création des fichiers, commandes CLI affichées ;
-  3. logique écrite d'abord en commentaires numérotés (STOP) ;
+  3. logique écrite d'abord en commentaires numérotés, dans un squelette qui compile toujours (STOP) ;
   4. code écrit sous les commentaires, bloc par bloc (STOP entre les blocs, sauf pour les tests Vitest, écrits d'un coup après accord) ;
   5. vérifications ;
   6. documentation technique complétée ;

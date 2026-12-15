@@ -65,9 +65,13 @@ STOP : attends la validation du plan. Si le formateur le modifie, réaffiche le 
 
 Écris dans chaque fichier la logique uniquement en commentaires, sans code de logique :
 
-- garde le squelette généré par le CLI (décorateur, classe vide), et place les commentaires là où le code ira ;
+- **le squelette commenté compile toujours.** Les stagiaires récupèrent le dépôt à ce stade (commit, puis push si le formateur le demande) : `ng build` et `tsc --noEmit` doivent passer, avant comme après chaque bloc.
+  - Un fichier existant garde son code qui fonctionne. Ne le remplace jamais par des commentaires : ajoute les commentaires des blocs à écrire là où ils iront.
+  - Un nouveau fichier garde le squelette généré par le CLI (imports utilisés, décorateur, classe vide), qui compile.
+  - Si un import, un fichier ou une classe renommés sont indispensables à la compilation (par exemple `main.ts` après un renommage), écris-les dès le squelette, avec un commentaire d'explication non numéroté.
+  - Vérifie avec `ng build` avant d'afficher les commentaires.
 - écris un commentaire par élément : import utile, propriété, signal, input, output, `computed`, méthode, bloc de template ;
-- numérote les commentaires dans l'ordre d'écriture, fichier par fichier : `// 1.`, `// 2.`… (`<!-- 1. -->` en HTML). Le numéro sert de repère pour écrire bloc par bloc ;
+- numérote seulement les commentaires des blocs à écrire, dans l'ordre d'écriture, fichier par fichier : `// 1.`, `// 2.`… (`<!-- 1. -->` en HTML). Le numéro sert de repère pour écrire bloc par bloc. Une ligne déjà présente peut avoir un commentaire d'explication, sans numéro ;
 - chaque commentaire fait une ou deux lignes au plus. Il dit ce que fait l'élément et pourquoi, et nomme la notion Angular utilisée (« `input.required()` : le parent doit fournir le nom ») ;
 - n'écris pas de code dans les commentaires : un stagiaire doit pouvoir l'écrire à partir de la phrase.
 
@@ -79,6 +83,7 @@ STOP : attends la validation des commentaires.
 
 - Un bloc correspond au code d'un commentaire numéroté, parfois de deux commentaires très courts.
 - Écris le code sous son commentaire, dans l'ordre des numéros, fichier par fichier dans l'ordre du plan. Le commentaire reste au-dessus du code : il fait partie de l'exemple.
+- Choisis l'ordre des blocs pour que l'application compile après chacun d'eux. Si deux blocs ne compilent qu'ensemble (un import et son utilisation), écris-les dans le même bloc.
 - Après chaque bloc, affiche dans la conversation le numéro du bloc, le commentaire et le code écrit.
 - STOP : attends « suite » avant le bloc suivant. Si le formateur demande d'enchaîner (« tout le fichier », « enchaîne »), écris les blocs suivants sans t'arrêter, jusqu'à la fin de ce qu'il a demandé.
 
